@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudFetch — Ankit Roy</title>
+<meta name="description" content="A Python & Tkinter multi-part file host resolver and parallel aria2c download manager with pluggable resolver modules for Cloudflare-protected links via Camoufox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #ededed;
+    --muted: #8f8f8f;
+    --subtle: #5c5c5c;
+    --border: #232323;
+    --surface: #111111;
+    --live: #4ade80;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #fafafa;
+    --fg: #111111;
+    --muted: #666666;
+    --subtle: #999999;
+    --border: #e6e6e6;
+    --surface: #ffffff;
+    --live: #16a34a;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .back-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: var(--fg); }
+
+  .theme-btn {
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 65ch;
+    margin-bottom: 24px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  section {
+    margin-bottom: 48px;
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .list {
+    border-top: 1px solid var(--border);
+  }
+  .list-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .list-item strong {
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .list-item span {
+    color: var(--muted);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  @media (max-width: 600px) {
+    .list-item {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back-link" href="https://ankitroycodes.pages.dev">← Back to Portfolio</a>
+      <button class="theme-btn" id="themeToggle" type="button">Light mode</button>
+    </header>
+
+    <main>
+      <div class="eyebrow">Web Utility · Python Web App · Built</div>
+      <h1>CloudFetch</h1>
+      <p class="lead">
+        A Python-powered multi-part file host resolver and parallel <code>aria2c</code> download manager with pluggable resolver modules for Cloudflare-protected links—using Camoufox to resolve signed direct URLs and downloading parts in parallel via a minimal, portfolio-matched web UI.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Python 3</span>
+        <span class="tag">Web UI</span>
+        <span class="tag">Camoufox</span>
+        <span class="tag">aria2c / aria2p</span>
+        <span class="tag">Cloudflare Bypass</span>
+      </div>
+
+      <section>
+        <h2>How It Works</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1. Cloudflare Bypass &amp; URL Resolution</h3>
+            <p>
+              Uses <code>Camoufox</code> (headless Firefox-based automation) to navigate Cloudflare-protected file host pages, bypass anti-bot checks, and extract each part's signed direct download URL.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Parallel aria2c Engine</h3>
+            <p>
+              Automatically downloads and SHA-256 verifies <code>aria2c</code> into <code>vendor/</code>, then queues signed URLs for concurrent multi-connection downloads with configurable speed limits and retries.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Architecture &amp; Features</h2>
+        <div class="list">
+          <div class="list-item">
+            <strong>Portfolio-Matched Web UI</strong>
+            <span>Clean, minimal browser interface matching this portfolio's dark/light design system, powered by a local Python backend.</span>
+          </div>
+          <div class="list-item">
+            <strong>Live Speed Graph &amp; ETA</strong>
+            <span>A <code>1s</code> tick samples aggregate download speed for a real-time graph and recomputes ETA and elapsed time.</span>
+          </div>
+          <div class="list-item">
+            <strong>Auto-installed aria2c</strong>
+            <span>Fetches <code>aria2-1.37.0-win-64bit-build1.zip</code> if missing and verifies its SHA-256 checksum before launching.</span>
+          </div>
+          <div class="list-item">
+            <strong>Configurable &amp; Persistent</strong>
+            <span>Saves concurrency, connections per file, speed limits, retry counts, and dark/light theme in <code>settings.json</code>, plus download records in <code>history.json</code>.</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Project Files</h2>
+        <div class="list">
+          <div class="list-item">
+            <strong><code>downloader_app.py</code></strong>
+            <span>Main GUI application, Camoufox resolver, aria2c RPC client, and queue-based threading loop.</span>
+          </div>
+          <div class="list-item">
+            <strong><code>settings.json</code></strong>
+            <span>Stores output directory, max concurrent downloads, connections per file, speed limit, and theme.</span>
+          </div>
+          <div class="list-item">
+            <strong><code>history.json</code></strong>
+            <span>Persists completed and past download records across sessions.</span>
+          </div>
+          <div class="list-item">
+            <strong><code>vendor/</code></strong>
+            <span>Holds the auto-installed, SHA-256 verified <code>aria2c</code> binary.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    btn.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        root.removeAttribute('data-theme');
+        btn.textContent = 'Light mode';
+      } else {
+        root.setAttribute('data-theme', 'light');
+        btn.textContent = 'Dark mode';
+      }
+    });
+  </script>
+</body>
+</html>
