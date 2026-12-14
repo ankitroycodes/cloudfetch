@@ -15,7 +15,7 @@ Includes both a **portfolio-matched Web UI** (`web_app.py`) and a **Tkinter Desk
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cloudfetch.git
+git clone https://github.com/ankitroycodes/cloudfetch.git
 cd cloudfetch
 pip install -r requirements.txt
 ```
